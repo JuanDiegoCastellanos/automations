@@ -1,0 +1,18 @@
+{
+  "name": "gitlab-api-operations",
+  "installedAt": "2026-02-18T18:59:36.951Z",
+  "sourceRoot": "/home/juan_caste/gitlab-docs-api",
+  "agent": "custom",
+  "scope": "n/a",
+  "target": "/home/juan_caste/gitlab-docs-api/dist/skill-test",
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "QUICK_REFERENCE.md",
+    "GITLAB_API_COMPREHENSIVE_GUIDE.md",
+    "PRACTICAL_SCRIPTS.md"
+  ],
+  "dirs": [
+    "skill-features"
+  ]
+}

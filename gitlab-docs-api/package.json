@@ -1,0 +1,42 @@
+{
+  "name": "gitlab-skill",
+  "version": "1.0.0",
+  "description": "Skill pack para operar GitLab por REST, GraphQL y CLI en Agentes de IA como Cursor/Claude/OpenClaw.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "gitlab-skill-install": "scripts/install-skill.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "SKILL_SETUP.md",
+    "README.md",
+    "QUICK_REFERENCE.md",
+    "GITLAB_API_COMPREHENSIVE_GUIDE.md",
+    "PRACTICAL_SCRIPTS.md",
+    "skill-features",
+    "scripts/install-skill.mjs"
+  ],
+  "keywords": [
+    "gitlab",
+    "skill",
+    "cursor",
+    "claude",
+    "openclaw",
+    "rest-api",
+    "graphql",
+    "glab"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "install:cursor:project": "node scripts/install-skill.mjs --agent cursor --scope project",
+    "install:cursor:user": "node scripts/install-skill.mjs --agent cursor --scope user",
+    "install:claude:user": "node scripts/install-skill.mjs --agent claude --scope user",
+    "install:openclaw:user": "node scripts/install-skill.mjs --agent openclaw --scope user",
+    "install:custom": "node scripts/install-skill.mjs --target-dir dist/skill-custom",
+    "pack:dry-run": "npm pack --dry-run",
+    "publish:public": "npm publish --access public"
+  }
+}

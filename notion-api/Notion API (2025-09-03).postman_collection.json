@@ -1,0 +1,2276 @@
+{
+  "info": {
+    "_postman_id": "03f70d8f-b6e5-4306-805c-f95f7cdf05b9",
+    "name": "Notion API (2025-09-03)",
+    "description": "Hello and welcome!\n\nTo make use of this API collection as it's written, please duplicate [this database template](https://www.notion.so/8e2c2b769e1d47d287b9ed3035d607ae?v=dc1b92875fb94f10834ba8d36549bd2a).\n\nUnder the `Variables` tab, add your environment variables to start making requests. You will need to [create an integration](https://www.notion.so/my-integrations) to retrieve an API token. You will also need additional values, such as a database ID and page ID, which can be found in your Notion workspace or from the database template mentioned above.\n\nFor our full documentation, including sample integrations and guides, visit [developers.notion.com](https://developers.notion.com/).\n\nPlease note: Pages that are parented by a data source must have the same properties as the parent data source. If you are not using the database template provided, the request `body` for the page endpoints included in this collection should be updated to match the properties in the parent data source being used. See documentation for [Creating a page](https://developers.notion.com/reference/post-page) for more information.\n\nTo learn more about creating an access token, see our [official documentation](https://developers.notion.com/reference/create-a-token) and read our [Authorization](https://developers.notion.com/docs/authorization#step-3-send-the-code-in-a-post-request-to-the-notion-api) guide.\n\nNeed more help? Join our [developer community on Slack](https://join.slack.com/t/notiondevs/shared_invite/zt-20b5996xv-DzJdLiympy6jP0GGzu3AMg).\n\n## 🆕 What's New in API Version 2025-09-03\n\n### New Endpoints\n- **Data sources**: Databases now act as containers for data sources. Each database can have multiple data sources with different schemas.\n- **File uploads**: Multi-part file upload support for large files\n- **OAuth**: Token management endpoints for OAuth integrations\n\n### Breaking Changes\n- Database query operations have moved from `/v1/databases/{database_id}/query` to `/v1/data_sources/{data_source_id}/query`\n- Database IDs and data source IDs are NOT interchangeable - they are different types of objects\n- All endpoints now require the `Notion-Version: 2025-09-03` header\n\n### Migration Guide - Database Queries\n\nTo migrate from database queries to data source queries:\n\n1. **First, retrieve the database** to get its data source IDs:\n   ```\n   GET /v1/databases/{database_id}\n   ```\n   \n2. **Extract the data_source_id** from the `data_sources` array in the response\n   \n3. **Use the data_source_id** (not the database_id) in your query:\n   ```\n   POST /v1/data_sources/{data_source_id}/query\n   ```\n\n**Important**: You cannot use a database ID where a data source ID is required, or vice-versa. A database can now contain multiple data sources, each with its own schema.\n\nFor more details, see the [official upgrade guide](https://developers.notion.com/guides/get-started/upgrade-guide-2025-09-03).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40983367"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Retrieve your token's bot user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/users/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                "me"
+              ]
+            },
+            "description": "Retrieves information about the bot user associated with the API token."
+          },
+          "response": [
+            {
+              "name": "Bot user",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/users/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "users",
+                    "me"
+                  ]
+                },
+                "description": "Retrieves information about the bot user associated with the API token."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"user\",\n  \"id\": \"b8d9c2b1-8f91-4c87-b5e1-5c8f9a6b3d2e\",\n  \"type\": \"bot\",\n  \"bot\": {\n    \"owner\": {\n      \"type\": \"workspace\",\n      \"workspace\": true\n    },\n    \"workspace_name\": \"My Workspace\"\n  },\n  \"name\": \"My Integration\",\n  \"avatar_url\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve a user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/users/{{user_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                "{{user_id}}"
+              ]
+            },
+            "description": "Retrieves a User object using the ID specified."
+          },
+          "response": [
+            {
+              "name": "Person user",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/users/{{user_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "users",
+                    "{{user_id}}"
+                  ]
+                },
+                "description": "Retrieves a User object using the ID specified."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"user\",\n  \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\",\n  \"type\": \"person\",\n  \"person\": {\n    \"email\": \"user@example.com\"\n  },\n  \"name\": \"John Doe\",\n  \"avatar_url\": \"https://example.com/avatar.jpg\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List all users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "users"
+              ]
+            },
+            "description": "Returns a paginated list of Users for the workspace."
+          },
+          "response": [
+            {
+              "name": "List of users",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/users",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "users"
+                  ]
+                },
+                "description": "Returns a paginated list of Users for the workspace."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"user\",\n      \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\",\n      \"type\": \"person\",\n      \"person\": {\n        \"email\": \"user@example.com\"\n      },\n      \"name\": \"John Doe\",\n      \"avatar_url\": null\n    },\n    {\n      \"object\": \"user\",\n      \"id\": \"b8d9c2b1-8f91-4c87-b5e1-5c8f9a6b3d2e\",\n      \"type\": \"bot\",\n      \"bot\": {\n        \"owner\": {\n          \"type\": \"workspace\",\n          \"workspace\": true\n        }\n      },\n      \"name\": \"My Integration\",\n      \"avatar_url\": null\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pages",
+      "item": [
+        {
+          "name": "Retrieve a page property item",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/pages/{{page_id}}/properties/{{property_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "pages",
+                "{{page_id}}",
+                "properties",
+                "{{property_id}}"
+              ]
+            },
+            "description": "Retrieves a property_item object for a given page_id and property_id."
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve a page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/pages/{{page_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "pages",
+                "{{page_id}}"
+              ]
+            },
+            "description": "Retrieves a Page object using the ID specified."
+          },
+          "response": [
+            {
+              "name": "Page from database",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/pages/{{page_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "pages",
+                    "{{page_id}}"
+                  ]
+                },
+                "description": "Retrieves a Page object using the ID specified."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"page\",\n  \"id\": \"59833787-2cf9-4fdf-8782-e53db20768a5\",\n  \"created_time\": \"2022-03-01T19:05:00.000Z\",\n  \"last_edited_time\": \"2022-07-06T19:41:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n  },\n  \"cover\": null,\n  \"icon\": {\n    \"type\": \"emoji\",\n    \"emoji\": \"\\ud83d\\udcd6\"\n  },\n  \"parent\": {\n    \"type\": \"data_source_id\",\n    \"data_source_id\": \"668d797c-76fa-4934-9b05-ad288df2d136\"\n  },\n  \"archived\": false,\n  \"in_trash\": false,\n  \"properties\": {\n    \"Status\": {\n      \"id\": \"Z%3ClAT\",\n      \"type\": \"select\",\n      \"select\": {\n        \"id\": \"1\",\n        \"name\": \"Reading\",\n        \"color\": \"red\"\n      }\n    },\n    \"Name\": {\n      \"id\": \"title\",\n      \"type\": \"title\",\n      \"title\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"The Great Gatsby\",\n            \"link\": null\n          },\n          \"plain_text\": \"The Great Gatsby\"\n        }\n      ]\n    }\n  },\n  \"url\": \"https://www.notion.so/The-Great-Gatsby-59833787-2cf9-4fdf-8782-e53db20768a5\",\n  \"public_url\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a page",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"parent\": {\n        \"database_id\": \"{{DATABASE_ID}}\"\n    },\n    \"properties\": {\n        \"Type\": {\n            \"select\": {\n                \"id\": \"f96d0d0a-5564-4a20-ab15-5f040d49759e\",\n                \"name\": \"Article\",\n                \"color\": \"default\"\n            }\n        },\n        \"Score /5\": {\n            \"select\": {\n                \"id\": \"5c944de7-3f4b-4567-b3a1-fa2c71c540b6\",\n                \"name\": \"⭐️⭐️⭐️⭐️⭐️\",\n                \"color\": \"default\"\n            }\n        },\n        \"Name\": {\n            \"title\": [\n                {\n                    \"text\": {\n                        \"content\": \"New Media Article\"\n                    }\n                }\n            ]\n        },\n        \"Status\": {\n            \"select\": {\n                \"id\": \"8c4a056e-6709-4dd1-ba58-d34d9480855a\",\n                \"name\": \"Ready to Start\",\n                \"color\": \"yellow\"\n            }\n        },\n        \"Publisher\": {\n            \"select\": {\n                \"id\": \"01f82d08-aa1f-4884-a4e0-3bc32f909ec4\",\n                \"name\": \"The Atlantic\",\n                \"color\": \"red\"\n            }\n        },\n        \"Publishing/Release Date\": {\n            \"date\": {\n                \"start\": \"2020-12-08T12:00:00Z\",\n                \"end\": null\n            }\n        },\n        \"Link\": {\n            \"url\": \"https://www.nytimes.com/2018/10/21/opinion/who-will-teach-silicon-valley-to-be-ethical.html\"\n        },\n        \"Summary\": {\n            \"rich_text\": [\n                {\n                    \"type\": \"text\",\n                    \"text\": {\n                        \"content\": \"Some think chief ethics officers could help technology companies navigate political and social questions.\",\n                        \"link\": null\n                    },\n                    \"annotations\": {\n                        \"bold\": false,\n                        \"italic\": false,\n                        \"strikethrough\": false,\n                        \"underline\": false,\n                        \"code\": false,\n                        \"color\": \"default\"\n                    },\n                    \"plain_text\": \"Some think chief ethics officers could help technology companies navigate political and social questions.\",\n                    \"href\": null\n                }\n            ]\n        },\n        \"Read\": {\n            \"checkbox\": false\n        }\n    }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/pages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "pages"
+              ]
+            },
+            "description": "Creates a new page in the specified database or as a child of an existing page."
+          },
+          "response": [
+            {
+              "name": "Page with content",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"parent\": {\n        \"database_id\": \"{{DATABASE_ID}}\"\n    },\n    \"properties\": {\n        \"Type\": {\n            \"select\": {\n                \"id\": \"f96d0d0a-5564-4a20-ab15-5f040d49759e\",\n                \"name\": \"Article\",\n                \"color\": \"default\"\n            }\n        },\n        \"Score /5\": {\n            \"select\": {\n                \"id\": \"5c944de7-3f4b-4567-b3a1-fa2c71c540b6\",\n                \"name\": \"⭐️⭐️⭐️⭐️⭐️\",\n                \"color\": \"default\"\n            }\n        },\n        \"Name\": {\n            \"title\": [\n                {\n                    \"text\": {\n                        \"content\": \"New Media Article\"\n                    }\n                }\n            ]\n        },\n        \"Status\": {\n            \"select\": {\n                \"id\": \"8c4a056e-6709-4dd1-ba58-d34d9480855a\",\n                \"name\": \"Ready to Start\",\n                \"color\": \"yellow\"\n            }\n        },\n        \"Publisher\": {\n            \"select\": {\n                \"id\": \"01f82d08-aa1f-4884-a4e0-3bc32f909ec4\",\n                \"name\": \"The Atlantic\",\n                \"color\": \"red\"\n            }\n        },\n        \"Publishing/Release Date\": {\n            \"date\": {\n                \"start\": \"2020-12-08T12:00:00Z\",\n                \"end\": null\n            }\n        },\n        \"Link\": {\n            \"url\": \"https://www.nytimes.com/2018/10/21/opinion/who-will-teach-silicon-valley-to-be-ethical.html\"\n        },\n        \"Summary\": {\n            \"rich_text\": [\n                {\n                    \"type\": \"text\",\n                    \"text\": {\n                        \"content\": \"Some think chief ethics officers could help technology companies navigate political and social questions.\",\n                        \"link\": null\n                    },\n                    \"annotations\": {\n                        \"bold\": false,\n                        \"italic\": false,\n                        \"strikethrough\": false,\n                        \"underline\": false,\n                        \"code\": false,\n                        \"color\": \"default\"\n                    },\n                    \"plain_text\": \"Some think chief ethics officers could help technology companies navigate political and social questions.\",\n                    \"href\": null\n                }\n            ]\n        },\n        \"Read\": {\n            \"checkbox\": false\n        }\n    }\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/v1/pages",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "pages"
+                  ]
+                },
+                "description": "Creates a new page in the specified database or as a child of an existing page."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"page\",\n  \"id\": \"251d2b5f-268c-4de2-afe9-c71ff92ca95c\",\n  \"created_time\": \"2022-10-24T22:28:00.000Z\",\n  \"last_edited_time\": \"2022-10-24T22:28:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n  },\n  \"cover\": null,\n  \"icon\": null,\n  \"parent\": {\n    \"type\": \"data_source_id\",\n    \"data_source_id\": \"668d797c-76fa-4934-9b05-ad288df2d136\"\n  },\n  \"archived\": false,\n  \"in_trash\": false,\n  \"properties\": {\n    \"Name\": {\n      \"id\": \"title\",\n      \"type\": \"title\",\n      \"title\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"Tuscan Kale\",\n            \"link\": null\n          },\n          \"annotations\": {\n            \"bold\": false,\n            \"italic\": false,\n            \"strikethrough\": false,\n            \"underline\": false,\n            \"code\": false,\n            \"color\": \"default\"\n          },\n          \"plain_text\": \"Tuscan Kale\",\n          \"href\": null\n        }\n      ]\n    }\n  },\n  \"url\": \"https://www.notion.so/Tuscan-Kale-251d2b5f268c4de2afe9c71ff92ca95c\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update page properties",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"properties\": {\n        \"Status\": {\n            \"select\": {\n                \"name\": \"Reading\"\n            }\n        }\n    }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/pages/{{page_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "pages",
+                "{{page_id}}"
+              ]
+            },
+            "description": "Updates page property values for the specified page."
+          },
+          "response": [
+            {
+              "name": "Archive a page",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"properties\": {\n        \"Status\": {\n            \"select\": {\n                \"name\": \"Reading\"\n            }\n        }\n    }\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/v1/pages/{{page_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "pages",
+                    "{{page_id}}"
+                  ]
+                },
+                "description": "Updates page property values for the specified page."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"page\",\n  \"id\": \"251d2b5f-268c-4de2-afe9-c71ff92ca95c\",\n  \"archived\": true,\n  \"in_trash\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Move page",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parent\": {\n    \"type\": \"page_id\",\n    \"page_id\": \"{{new_parent_page_id}}\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/pages/{{page_id}}/move",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "pages",
+                "{{page_id}}",
+                "move"
+              ]
+            },
+            "description": "Moves a page to a new parent page or database."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Blocks",
+      "item": [
+        {
+          "name": "Retrieve block children",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/blocks/{{block_id}}/children",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "blocks",
+                "{{block_id}}",
+                "children"
+              ]
+            },
+            "description": "Returns a paginated array of child block objects contained in the block."
+          },
+          "response": [
+            {
+              "name": "List of child blocks",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/blocks/{{block_id}}/children",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blocks",
+                    "{{block_id}}",
+                    "children"
+                  ]
+                },
+                "description": "Returns a paginated array of child block objects contained in the block."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"block\",\n      \"id\": \"abc-123\",\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"First paragraph\"\n            },\n            \"plain_text\": \"First paragraph\"\n          }\n        ],\n        \"color\": \"default\"\n      },\n      \"has_children\": false\n    },\n    {\n      \"object\": \"block\",\n      \"id\": \"def-456\",\n      \"type\": \"heading_2\",\n      \"heading_2\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"Section Title\"\n            },\n            \"plain_text\": \"Section Title\"\n          }\n        ],\n        \"color\": \"default\",\n        \"is_toggleable\": false\n      },\n      \"has_children\": true\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Append block children",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"children\": [\n\t\t{\n\t\t\t\"object\": \"block\",\n\t\t\t\"type\": \"heading_2\",\n\t\t\t\"heading_2\": {\n\t\t\t\t\"rich_text\": [{ \"type\": \"text\", \"text\": { \"content\": \"Lacinato kale\" } }]\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"object\": \"block\",\n\t\t\t\"type\": \"paragraph\",\n\t\t\t\"paragraph\": {\n\t\t\t\t\"rich_text\": [\n\t\t\t\t\t{\n\t\t\t\t\t\t\"type\": \"text\",\n\t\t\t\t\t\t\"text\": {\n\t\t\t\t\t\t\t\"content\": \"Lacinato kale is a variety of kale with a long tradition in Italian cuisine, especially that of Tuscany. It is also known as Tuscan kale, Italian kale, dinosaur kale, kale, flat back kale, palm tree kale, or black Tuscan palm.\",\n\t\t\t\t\t\t\t\"link\": { \"url\": \"https://en.wikipedia.org/wiki/Lacinato_kale\" }\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t]\n\t\t\t}\n\t\t}\n\t]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/blocks/{{block_id}}/children",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "blocks",
+                "{{block_id}}",
+                "children"
+              ]
+            },
+            "description": "Creates and appends new children blocks to the parent block specified."
+          },
+          "response": [
+            {
+              "name": "Append Lacinato kale content",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n\t\"children\": [\n\t\t{\n\t\t\t\"object\": \"block\",\n\t\t\t\"type\": \"heading_2\",\n\t\t\t\"heading_2\": {\n\t\t\t\t\"rich_text\": [{ \"type\": \"text\", \"text\": { \"content\": \"Lacinato kale\" } }]\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"object\": \"block\",\n\t\t\t\"type\": \"paragraph\",\n\t\t\t\"paragraph\": {\n\t\t\t\t\"rich_text\": [\n\t\t\t\t\t{\n\t\t\t\t\t\t\"type\": \"text\",\n\t\t\t\t\t\t\"text\": {\n\t\t\t\t\t\t\t\"content\": \"Lacinato kale is a variety of kale with a long tradition in Italian cuisine, especially that of Tuscany. It is also known as Tuscan kale, Italian kale, dinosaur kale, kale, flat back kale, palm tree kale, or black Tuscan palm.\",\n\t\t\t\t\t\t\t\"link\": { \"url\": \"https://en.wikipedia.org/wiki/Lacinato_kale\" }\n\t\t\t\t\t\t}\n\t\t\t\t\t}\n\t\t\t\t]\n\t\t\t}\n\t\t}\n\t]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/v1/blocks/{{block_id}}/children",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blocks",
+                    "{{block_id}}",
+                    "children"
+                  ]
+                },
+                "description": "Creates and appends new children blocks to the parent block specified."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"block\",\n      \"id\": \"c01fc8d3-db70-4c90-9f0a-7a8c57b5b8e6\",\n      \"type\": \"heading_2\",\n      \"heading_2\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"Lacinato kale\",\n              \"link\": null\n            }\n          }\n        ],\n        \"color\": \"default\",\n        \"is_toggleable\": false\n      }\n    },\n    {\n      \"object\": \"block\",\n      \"id\": \"b3e7e4f5-4c90-4a8c-9f0a-1b2c3d4e5f6g\",\n      \"type\": \"paragraph\",\n      \"paragraph\": {\n        \"rich_text\": [\n          {\n            \"type\": \"text\",\n            \"text\": {\n              \"content\": \"Lacinato kale is a variety of kale with a long tradition in Italian cuisine, especially that of Tuscany. It is also known as Tuscan kale, Italian kale, dinosaur kale, kale, flat back kale, palm tree kale, or black Tuscan palm.\",\n              \"link\": {\n                \"url\": \"https://en.wikipedia.org/wiki/Lacinato_kale\"\n              }\n            }\n          }\n        ],\n        \"color\": \"default\"\n      }\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve a block",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/blocks/{{block_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "blocks",
+                "{{block_id}}"
+              ]
+            },
+            "description": "Retrieves a Block object using the ID specified."
+          },
+          "response": [
+            {
+              "name": "Paragraph block",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/blocks/{{block_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blocks",
+                    "{{block_id}}"
+                  ]
+                },
+                "description": "Retrieves a Block object using the ID specified."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"block\",\n  \"id\": \"c01fc8d3-db70-4c90-9f0a-7a8c57b5b8e6\",\n  \"parent\": {\n    \"type\": \"page_id\",\n    \"page_id\": \"59833787-2cf9-4fdf-8782-e53db20768a5\"\n  },\n  \"type\": \"paragraph\",\n  \"created_time\": \"2022-03-01T19:05:00.000Z\",\n  \"last_edited_time\": \"2022-03-01T19:05:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n  },\n  \"last_edited_by\": {\n    \"object\": \"user\",\n    \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n  },\n  \"has_children\": false,\n  \"archived\": false,\n  \"in_trash\": false,\n  \"paragraph\": {\n    \"rich_text\": [\n      {\n        \"type\": \"text\",\n        \"text\": {\n          \"content\": \"This is a paragraph of text.\",\n          \"link\": null\n        },\n        \"plain_text\": \"This is a paragraph of text.\"\n      }\n    ],\n    \"color\": \"default\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update a block",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"paragraph\": {\n        \"rich_text\": [{\n            \"type\": \"text\", \n            \"text\": { \"content\": \"hello to you\"}\n        }]\n    }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/blocks/{{block_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "blocks",
+                "{{block_id}}"
+              ]
+            },
+            "description": "Updates the content for the specified block."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete a block",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/blocks/{{block_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "blocks",
+                "{{block_id}}"
+              ]
+            },
+            "description": "Sets a Block object, including page blocks, to archived: true."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Data sources",
+      "item": [
+        {
+          "name": "Retrieve a data source",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/data_sources/{{data_source_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "data_sources",
+                "{{data_source_id}}"
+              ]
+            },
+            "description": "Retrieves a data source object using the ID specified. To get data source IDs, first call GET /v1/databases/{database_id} and extract IDs from the data_sources array."
+          },
+          "response": [
+            {
+              "name": "Successful retrieval",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/data_sources/{{data_source_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data_sources",
+                    "{{data_source_id}}"
+                  ]
+                },
+                "description": "Retrieves a data source object using the ID specified. To get data source IDs, first call GET /v1/databases/{database_id} and extract IDs from the data_sources array."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"object\": \"database\",\n    \"id\": \"668d797c-76fa-4934-9b05-ad288df2d136\",\n    \"created_time\": \"2022-03-01T19:05:00.000Z\",\n    \"last_edited_time\": \"2022-03-01T19:05:00.000Z\",\n    \"title\": [\n        {\n        \"type\": \"text\",\n        \"text\": {\n            \"content\": \"Reading List\"\n        },\n        \"plain_text\": \"Reading List\"\n        }\n    ],\n    \"description\": [\n        {\n        \"type\": \"text\",\n        \"text\": {\n            \"content\": \"Books and articles to read\"\n        },\n        \"plain_text\": \"Books and articles to read\"\n        }\n    ],\n    \"icon\": {\n        \"type\": \"emoji\",\n        \"emoji\": \"📚\"\n    },\n    \"cover\": null,\n    \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"48f8fee9-cd79-4180-bc2f-ec0398253067\"\n    },\n    \"url\": \"https://www.notion.so/668d797c76fa49349b05ad288df2d136\",\n    \"is_inline\": false,\n    \"is_locked\": false,\n    \"in_trash\": false,\n    \"public_url\": null,\n    \"data_sources\": [\n        {\n        \"id\": \"abc-123-data-source-id\",\n        \"name\": \"Main Data Source\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update a data source",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": [\n        {\n            \"text\": {\n                \"content\": \"Ever Better Reading List Title\"\n            }\n        }\n    ],\n    \"properties\":{\n        \"Wine Pairing\": { \"rich_text\": {} } \n    }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/data_sources/{{data_source_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "data_sources",
+                "{{data_source_id}}"
+              ]
+            },
+            "description": "Updates the specified data source object."
+          },
+          "response": []
+        },
+        {
+          "name": "Query a data source",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"filter\": {\n        \"property\": \"Status\",\n        \"select\": {\n            \"equals\": \"Reading\"\n        }\n    },\n    \"sorts\": [\n        {\n        \"property\": \"Name\",\n        \"direction\": \"ascending\"\n        }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/data_sources/{{data_source_id}}/query",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "data_sources",
+                "{{data_source_id}}",
+                "query"
+              ]
+            },
+            "description": "Queries a data source and returns matching results.\n\nThis replaces the old POST /v1/databases/{database_id}/query endpoint.\n\nIMPORTANT: You must use a data_source_id, NOT a database_id. To get the data_source_id:\n1. Call GET /v1/databases/{database_id}\n2. Extract the ID from the data_sources array in the response\n\nSupports:\n- Filtering with property conditions\n- Sorting by properties\n- Pagination with cursor-based navigation"
+          },
+          "response": [
+            {
+              "name": "Successful query",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"filter\": {\n        \"property\": \"Status\",\n        \"select\": {\n            \"equals\": \"Reading\"\n        }\n    },\n    \"sorts\": [\n        {\n        \"property\": \"Name\",\n        \"direction\": \"ascending\"\n        }\n    ]\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/v1/data_sources/{{data_source_id}}/query",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "data_sources",
+                    "{{data_source_id}}",
+                    "query"
+                  ]
+                },
+                "description": "Queries a data source and returns matching results.\n\nThis replaces the old POST /v1/databases/{database_id}/query endpoint.\n\nIMPORTANT: You must use a data_source_id, NOT a database_id. To get the data_source_id:\n1. Call GET /v1/databases/{database_id}\n2. Extract the ID from the data_sources array in the response\n\nSupports:\n- Filtering with property conditions\n- Sorting by properties\n- Pagination with cursor-based navigation"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"list\",\n  \"type\": \"page_or_database\",\n  \"page_or_database\": {},\n  \"results\": [\n    {\n      \"object\": \"page\",\n      \"id\": \"59833787-2cf9-4fdf-8782-e53db20768a5\",\n      \"created_time\": \"2022-03-01T19:05:00.000Z\",\n      \"last_edited_time\": \"2022-07-06T19:41:00.000Z\",\n      \"created_by\": {\n        \"object\": \"user\",\n        \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n      },\n      \"last_edited_by\": {\n        \"object\": \"user\",\n        \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n      },\n      \"cover\": null,\n      \"icon\": null,\n      \"parent\": {\n        \"type\": \"database_id\",\n        \"database_id\": \"668d797c-76fa-4934-9b05-ad288df2d136\"\n      },\n      \"archived\": false,\n      \"in_trash\": false,\n      \"properties\": {\n        \"Status\": {\n          \"id\": \"Z%3ClAT\",\n          \"type\": \"select\",\n          \"select\": {\n            \"id\": \"1\",\n            \"name\": \"Reading\",\n            \"color\": \"red\"\n          }\n        },\n        \"Name\": {\n          \"id\": \"title\",\n          \"type\": \"title\",\n          \"title\": [\n            {\n              \"type\": \"text\",\n              \"text\": {\n                \"content\": \"The Great Gatsby\",\n                \"link\": null\n              },\n              \"annotations\": {\n                \"bold\": false,\n                \"italic\": false,\n                \"strikethrough\": false,\n                \"underline\": false,\n                \"code\": false,\n                \"color\": \"default\"\n              },\n              \"plain_text\": \"The Great Gatsby\",\n              \"href\": null\n            }\n          ]\n        }\n      },\n      \"url\": \"https://www.notion.so/The-Great-Gatsby-59833787-2cf9-4fdf-8782-e53db20768a5\",\n      \"public_url\": null\n    }\n  ],\n  \"has_more\": false,\n  \"next_cursor\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "List data source templates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/data_sources/{{data_source_id}}/templates",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "data_sources",
+                "{{data_source_id}}",
+                "templates"
+              ]
+            },
+            "description": "Lists available templates for the data source."
+          },
+          "response": []
+        },
+        {
+          "name": "Create a data source",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parent\": {\n    \"type\": \"database_id\",\n    \"database_id\": \"{{database_id}}\"\n  },\n  \"title\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"Additional Data Source\"\n      }\n    }\n  ],\n  \"properties\": {\n    \"Name\": {\n      \"title\": {}\n    },\n    \"Category\": {\n      \"select\": {\n        \"options\": [\n          {\n            \"name\": \"Type A\",\n            \"color\": \"blue\"\n          },\n          {\n            \"name\": \"Type B\",\n            \"color\": \"green\"\n          }\n        ]\n      }\n    }\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/data_sources",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "data_sources"
+              ]
+            },
+            "description": "Creates a new data source in the specified parent page."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Databases",
+      "item": [
+        {
+          "name": "Retrieve a database",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/databases/{{database_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "databases",
+                "{{database_id}}"
+              ]
+            },
+            "description": "Retrieves a Database object using the ID specified."
+          },
+          "response": [
+            {
+              "name": "Successful retrieval",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/databases/{{database_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "databases",
+                    "{{database_id}}"
+                  ]
+                },
+                "description": "Retrieves a Database object using the ID specified."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"database\",\n  \"id\": \"668d797c-76fa-4934-9b05-ad288df2d136\",\n  \"created_time\": \"2022-03-01T19:05:00.000Z\",\n  \"last_edited_time\": \"2022-03-01T19:05:00.000Z\",\n  \"title\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"Reading List\"\n      },\n      \"plain_text\": \"Reading List\"\n    }\n  ],\n  \"description\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"Books and articles to read\"\n      },\n      \"plain_text\": \"Books and articles to read\"\n    }\n  ],\n  \"icon\": {\n    \"type\": \"emoji\",\n    \"emoji\": \"📚\"\n  },\n  \"cover\": null,\n  \"parent\": {\n    \"type\": \"page_id\",\n    \"page_id\": \"48f8fee9-cd79-4180-bc2f-ec0398253067\"\n  },\n  \"url\": \"https://www.notion.so/668d797c76fa49349b05ad288df2d136\",\n  \"is_inline\": false,\n  \"is_locked\": false,\n  \"in_trash\": false,\n  \"public_url\": null,\n  \"data_sources\": [\n    {\n      \"id\": \"abc-123-data-source-id\",\n      \"name\": \"Main Data Source\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a database",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"{{PAGE_ID}}\"\n    },\n    \"title\": [\n        {\n            \"type\": \"text\",\n            \"text\": {\n                \"content\": \"Grocery List\",\n                \"link\": null\n            }\n        }\n    ],\n    \"properties\": {\n        \"Name\": {\n            \"title\": {}\n        },\n        \"Description\": {\n            \"rich_text\": {}\n        },\n        \"In stock\": {\n            \"checkbox\": {}\n        },\n        \"Food group\": {\n            \"select\": {\n                \"options\": [\n                    {\n                        \"name\": \"🥦Vegetable\",\n                        \"color\": \"green\"\n                    },\n                    {\n                        \"name\": \"🍎Fruit\",\n                        \"color\": \"red\"\n                    },\n                    {\n                        \"name\": \"💪Protein\",\n                        \"color\": \"yellow\"\n                    }\n                ]\n            }\n        },\n        \"Price\": {\n            \"number\": {\n                \"format\": \"dollar\"\n            }\n        },\n        \"Last ordered\": {\n            \"date\": {}\n        },\n        \"Store availability\": {\n            \"type\": \"multi_select\",\n            \"multi_select\": {\n                \"options\": [\n                    {\n                        \"name\": \"Duc Loi Market\",\n                        \"color\": \"blue\"\n                    },\n                    {\n                        \"name\": \"Rainbow Grocery\",\n                        \"color\": \"gray\"\n                    },\n                    {\n                        \"name\": \"Nijiya Market\",\n                        \"color\": \"purple\"\n                    },\n                    {\n                        \"name\": \"Gus's Community Market\",\n                        \"color\": \"yellow\"\n                    }\n                ]\n            }\n        },\n        \"+1\": {\n            \"people\": {}\n        },\n        \"Photo\": {\n            \"files\": {}\n        }\n    }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/databases",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "databases"
+              ]
+            },
+            "description": "Creates a database as a child of an existing page."
+          },
+          "response": []
+        },
+        {
+          "name": "Update a database",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": [\n        {\n            \"text\": {\n                \"content\": \"Ever Better Reading List Title\"\n            }\n        }\n    ],\n    \"properties\":{\n        \"Wine Pairing\": { \"rich_text\": {} } \n    }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/databases/{{database_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "databases",
+                "{{database_id}}"
+              ]
+            },
+            "description": "Updates an existing database object."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"query\": \"Media Article\",\n    \"sort\": {\n        \"direction\": \"ascending\",\n        \"timestamp\": \"last_edited_time\"\n    }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/search",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "search"
+              ]
+            },
+            "description": "Searches all parent or child pages and databases that have been shared with the integration."
+          },
+          "response": [
+            {
+              "name": "Search results",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"query\": \"Media Article\",\n    \"sort\": {\n        \"direction\": \"ascending\",\n        \"timestamp\": \"last_edited_time\"\n    }\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/v1/search",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "search"
+                  ]
+                },
+                "description": "Searches all parent or child pages and databases that have been shared with the integration."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"page\",\n      \"id\": \"59833787-2cf9-4fdf-8782-e53db20768a5\",\n      \"created_time\": \"2022-03-01T19:05:00.000Z\",\n      \"last_edited_time\": \"2022-07-06T19:41:00.000Z\",\n      \"parent\": {\n        \"type\": \"database_id\",\n        \"database_id\": \"668d797c-76fa-4934-9b05-ad288df2d136\"\n      },\n      \"archived\": false,\n      \"properties\": {\n        \"Name\": {\n          \"id\": \"title\",\n          \"type\": \"title\",\n          \"title\": [\n            {\n              \"type\": \"text\",\n              \"text\": {\n                \"content\": \"Task Management\"\n              },\n              \"plain_text\": \"Task Management\"\n            }\n          ]\n        }\n      },\n      \"url\": \"https://www.notion.so/Task-Management-59833787-2cf9-4fdf-8782-e53db20768a5\"\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Create a comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n\t\"parent\": {\n\t\t\"page_id\": \"{{PAGE_ID}}\"\n\t},\n\t\"rich_text\": [\n\t\t{\n\t\t\t\"text\": {\n\t\t\t\t\"content\": \"Hello world\"\n\t\t\t}\n\t\t}\n\t]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "comments"
+              ]
+            },
+            "description": "Creates a comment in a page or discussion thread."
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve comments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/comments?block_id={{block_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "comments"
+              ],
+              "query": [
+                {
+                  "key": "block_id",
+                  "value": "{{block_id}}"
+                }
+              ]
+            },
+            "description": "Retrieves a list of comments from the specified block or page."
+          },
+          "response": [
+            {
+              "name": "List of comments",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/comments?block_id={{block_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "comments"
+                  ],
+                  "query": [
+                    {
+                      "key": "block_id",
+                      "value": "{{block_id}}"
+                    }
+                  ]
+                },
+                "description": "Retrieves a list of comments from the specified block or page."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"comment\",\n      \"id\": \"7c6b1c95-de50-45ca-94e4-5052532f6be7\",\n      \"parent\": {\n        \"type\": \"page_id\",\n        \"page_id\": \"59833787-2cf9-4fdf-8782-e53db20768a5\"\n      },\n      \"discussion_id\": \"abc-discussion-123\",\n      \"created_time\": \"2022-03-01T19:05:00.000Z\",\n      \"rich_text\": [\n        {\n          \"type\": \"text\",\n          \"text\": {\n            \"content\": \"Great page!\",\n            \"link\": null\n          },\n          \"plain_text\": \"Great page!\"\n        }\n      ]\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve a comment",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/comments/{{comment_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "comments",
+                "{{comment_id}}"
+              ]
+            },
+            "description": "Retrieves a Comment object using the ID specified."
+          },
+          "response": [
+            {
+              "name": "Comment on page",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/comments/{{comment_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "comments",
+                    "{{comment_id}}"
+                  ]
+                },
+                "description": "Retrieves a Comment object using the ID specified."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"comment\",\n  \"id\": \"7c6b1c95-de50-45ca-94e4-5052532f6be7\",\n  \"parent\": {\n    \"type\": \"page_id\",\n    \"page_id\": \"59833787-2cf9-4fdf-8782-e53db20768a5\"\n  },\n  \"discussion_id\": \"abc-discussion-123\",\n  \"created_time\": \"2022-03-01T19:05:00.000Z\",\n  \"last_edited_time\": \"2022-03-01T19:05:00.000Z\",\n  \"created_by\": {\n    \"object\": \"user\",\n    \"id\": \"ee5f0f84-409a-440f-983a-a5315961c6e4\"\n  },\n  \"rich_text\": [\n    {\n      \"type\": \"text\",\n      \"text\": {\n        \"content\": \"Great page!\",\n        \"link\": null\n      },\n      \"plain_text\": \"Great page!\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "File uploads",
+      "item": [
+        {
+          "name": "Retrieve a file upload",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/file_uploads/{{file_upload_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "file_uploads",
+                "{{file_upload_id}}"
+              ]
+            },
+            "description": "Retrieves a file upload object using the ID specified."
+          },
+          "response": [
+            {
+              "name": "Completed upload",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/file_uploads/{{file_upload_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "file_uploads",
+                    "{{file_upload_id}}"
+                  ]
+                },
+                "description": "Retrieves a file upload object using the ID specified."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"file_upload\",\n  \"id\": \"a1b2c3d4-e5f6-4g7h-8i9j-0k1l2m3n4o5p\",\n  \"created_time\": \"2025-02-02T10:00:00.000Z\",\n  \"name\": \"report.pdf\",\n  \"size\": 2048576,\n  \"status\": \"completed\",\n  \"url\": \"https://prod-files-secure.s3.us-west-2.amazonaws.com/example.pdf\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Send file upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": \"base64_encoded_file_chunk\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/file_uploads/{{file_upload_id}}/send",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "file_uploads",
+                "{{file_upload_id}}",
+                "send"
+              ]
+            },
+            "description": "Sends file data for an initialized file upload."
+          },
+          "response": []
+        },
+        {
+          "name": "Complete file upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/file_uploads/{{file_upload_id}}/complete",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "file_uploads",
+                "{{file_upload_id}}",
+                "complete"
+              ]
+            },
+            "description": "Completes a file upload after all chunks have been sent."
+          },
+          "response": []
+        },
+        {
+          "name": "Create a file upload",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"report.pdf\",\n  \"size\": 2048576\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/file_uploads",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "file_uploads"
+              ]
+            },
+            "description": "Initializes a new file upload."
+          },
+          "response": [
+            {
+              "name": "File upload initialized",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"report.pdf\",\n  \"size\": 2048576\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/v1/file_uploads",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "file_uploads"
+                  ]
+                },
+                "description": "Initializes a new file upload."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"file_upload\",\n  \"id\": \"a1b2c3d4-e5f6-4g7h-8i9j-0k1l2m3n4o5p\",\n  \"created_time\": \"2025-02-02T10:00:00.000Z\",\n  \"name\": \"report.pdf\",\n  \"size\": 2048576,\n  \"status\": \"initialized\",\n  \"url\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "List file uploads",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{notion_api_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Notion-Version",
+                "value": "2025-09-03",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/file_uploads",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "file_uploads"
+              ]
+            },
+            "description": "Returns a paginated list of file uploads."
+          },
+          "response": [
+            {
+              "name": "List of uploads",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{notion_api_key}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Notion-Version",
+                    "value": "2025-09-03",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/v1/file_uploads",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "file_uploads"
+                  ]
+                },
+                "description": "Returns a paginated list of file uploads."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"object\": \"list\",\n  \"results\": [\n    {\n      \"object\": \"file_upload\",\n      \"id\": \"a1b2c3d4-e5f6-4g7h-8i9j-0k1l2m3n4o5p\",\n      \"created_time\": \"2025-02-02T10:00:00.000Z\",\n      \"name\": \"report.pdf\",\n      \"size\": 2048576,\n      \"status\": \"completed\",\n      \"url\": \"https://prod-files-secure.s3.us-west-2.amazonaws.com/example.pdf\"\n    }\n  ],\n  \"next_cursor\": null,\n  \"has_more\": false\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "OAuth",
+      "item": [
+        {
+          "name": "Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{oauth_credentials_base64}}",
+                "description": "Base64 encoded client_id:client_secret",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"grant_type\": \"authorization_code\",\n  \"code\": \"{{authorization_code}}\",\n  \"redirect_uri\": \"{{redirect_uri}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/oauth/token",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "oauth",
+                "token"
+              ]
+            },
+            "description": "Exchanges an authorization code for an access token.\n\nThis endpoint uses Basic authentication with your OAuth client_id and client_secret.\nEncode them as base64(client_id:client_secret) for the Authorization header."
+          },
+          "response": []
+        },
+        {
+          "name": "Revoke",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{oauth_credentials_base64}}",
+                "description": "Base64 encoded client_id:client_secret",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token_to_revoke}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/oauth/revoke",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "oauth",
+                "revoke"
+              ]
+            },
+            "description": "Revokes an access token or refresh token."
+          },
+          "response": []
+        },
+        {
+          "name": "Introspect",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic {{oauth_credentials_base64}}",
+                "description": "Base64 encoded client_id:client_secret",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token_to_introspect}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/v1/oauth/introspect",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "oauth",
+                "introspect"
+              ]
+            },
+            "description": "Returns information about an access token."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{BEARER_TOKEN}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BEARER_TOKEN",
+      "value": ""
+    },
+    {
+      "key": "DATABASE_ID",
+      "value": ""
+    },
+    {
+      "key": "USER_ID",
+      "value": ""
+    },
+    {
+      "key": "PAGE_ID",
+      "value": ""
+    },
+    {
+      "key": "BLOCK_ID",
+      "value": ""
+    },
+    {
+      "key": "NOTION_VERSION",
+      "value": "2025-09-03",
+      "type": "string"
+    },
+    {
+      "key": "DISCUSSION_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "PROPERTY_ID",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "base_url",
+      "value": "https://api.notion.com/v1",
+      "type": "default"
+    },
+    {
+      "key": "notion_api_key",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "data_source_id",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "file_upload_id",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "comment_id",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "property_id",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
